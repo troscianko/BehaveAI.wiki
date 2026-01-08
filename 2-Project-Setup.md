@@ -60,12 +60,16 @@ Options are provided for specifying how detected classes from the motion vs stat
 
 Adjust the font size and line thickness to suit your display and video resolution.
 
+## Parameter table
+
+These can be altered by clicking _Settings_ or by adjusting each project's _BeahvaAI_settings.ini_ file (found in the project directory).
 
 | Parameter | Range | Description |
 |----|----|----|
-| [...]_classes | Comma-separated list (0=ignore) | List the names of the classifiers (motion & static, primary & secondary) |
-| [...]_colors | Comma-separated RGB values, separated with semicolons (0=ignore) | Specify the RGB colours associated with each class |
-| [...]_hotkeys | Comma-separated list of single letters (0=ignore) | Specify which keyboard key to associate with each class for annotation |
+| primary_motion_classes | Comma-separated list (0=ignore) | List the names of the classifiers (motion & static, primary & secondary) |
+| primary_motion_colors | Comma-separated RGB values, separated with semicolons (0=ignore) | Specify the RGB colours associated with each class |
+| primary_motion_hotkeys | Comma-separated list of single letters (0=ignore) | Specify which keyboard key to associate with each class for annotation |
+| ditto for static and secondary... | | 
 | motion_blocks_static | _true_ or _false_ | If enabled, this will hide (grey-out) things annotated in the motion stream from the static stream. Useful to avoid confusing the classifier when you're detecting objects from the motion and static streams simultaneously. Check the annotation output images to see how it works, default _true_ |
 | static_blocks_motion | _true_ or _false_ | As above, although unlikely to be as useful because objects generally aren't visible to the motion stream when still, default _false_ |
 | ignore_secondary | Comma-separated list matching class names | Specify any classes that should be excluded from secondary classification |
