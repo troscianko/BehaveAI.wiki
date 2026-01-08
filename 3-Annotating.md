@@ -1,4 +1,4 @@
-BehaveAI requires an annotated dataset of examples of each class in order to train the neural net(s). The more examples you add from a variety of different viewing contexts, the more robust the final model is likely to be. Ideally you should place the videos you intend to use for creating annotations from in the _clips_ sub-directory of your project (e.g. BehaveAI/projects/moth/clips), or adjust the clips path in the settings. Ensuring the videos are in the clips directory will mean that you will be able to change the motion strategy and automatically re-build the annotation dataset. 
+BehaveAI requires an annotated dataset of examples of each class in order to train the neural net(s). The more examples you add from a variety of different viewing contexts, the more robust the final model is likely to be. Ideally you should place the videos you intend to use for creating annotations from in the _clips_ sub-directory of your project (e.g. BehaveAI/projects/moths/clips), or adjust the clips path in the settings. Ensuring the videos are in the clips directory will mean that you will be able to change the motion strategy and automatically re-build the annotation dataset. 
 
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/fe5d2d01-6092-44a7-a0e4-0da7cae85dff" />
@@ -13,16 +13,16 @@ _Screenshot of the annotation GUI. The main window is showing the current motion
 - Select your project and click _Annotate_.
 - Load a video and select a frame to label.
 - Use the hot-keys you specified in the model structure to select classes (both primary and secondary).
-- Draw boxes over everything in this frame that should be labelled. The model will learn to avoid anything in any images that are not labelled. So it's critical that everything is either labelled or covered with a grey box if you want to avoid training for or against (see below).
+- Draw boxes over everything in this frame that should be labelled. The model will learn to avoid anything in any images that is not labelled. So it's critical that everything is either labelled or covered with a grey box if you want to avoid training for or against (see below).
 - Ensure the boxes you draw are as close to the edges of the object as possible. Consider how much of the red 'tail' to include in motion-based annotations, and the point where one behaviour transitions to another. Consistency is the key.
-- Once everything in the frame is labelled press _enter_ to save that frame to the annotation dataset. These are saved in the project directory.
+- Once everything in the frame is labelled press _enter_ to save that frame to the annotation dataset (which is saved in the project directory).
 - Move on to the next frame you wish to annotate - avoid sampling from very similar frames, try to spread out annotations across varied videos and viewing conditions. Load new videos by exiting and clicking _Annotate_ again.
 - Avoiding annotating the same thing over and over again (to avoid over-fitting, focus on variation). e.g. use grey boxes to hide things in successive annotation frames that aren't changing in appearance.
 - Once you have ~20-100 examples of each class annotated consider building an initial model. To do this click the _Train & batch classify_ button. This will train models and enable semi-supervised auto-annotation.
 
 ## Auto-annotation
 - With your initial model(s) trained, the framework will automatically guess annotations in each frame and show you a confidence value.
-- You should now focus your annotation strategy on cases where it makes mistakes. As above, press _enter_ to save frames to the annotation dataset. Add things that it misses (false negatives), remove any incorrect detections (false positives), redraw boxes that are misaligned, and correct objects that are misclassified.
+- You should now focus your annotation strategy on cases where it makes mistakes or has low confidence. As above, press _enter_ to save frames to the annotation dataset. Add things that it misses (false negatives), remove any incorrect detections (false positives), redraw boxes that are misaligned, and correct objects that are misclassified.
 - Add plain background frames (with nothing annotated) in cases where it's falsely detecting elements of the background. This will help the training learn to avoid these cases in future.
 
 ![Annotation Example 1](https://github.com/user-attachments/assets/97ebd2ef-6c6b-4c80-be7d-8b1c4f45e7c4)
@@ -55,7 +55,12 @@ _Example of auto-annotation functionality_
 
 Videos containing multiple animals/targets will often include examples that aren't changing/moving. Given each annotation frame must have everything labelled, this would often result in over-fitting the model with repeated frames of the same thing in the same place. For example, a resting animal in a scene of otherwise moving animals would be entered more often than is useful, making the model fixated on this instance of that particular animal. To avoid this, we have introduced the 'grey box' function that allows you to draw grey boxes over sections of frames to hide them from training.
 
-Grey boxes should not be used for those transition points between two classes (e.g. behaviour swithcing from one to another), you should decide this in each case. However, there will be cases where you don't want to train the model either to learn to find examples like this, or avoid them. e.g. a partially occluded individual, a reflection, or cases where you as the annotator aren't sure.
+Grey boxes should not be used for those transition points between two classes (e.g. behaviour switching from one to another), you should decide this in each case. However, there will be cases where you don't want to train the model either to learn to find examples like this, or avoid them. e.g. a partially occluded individual, a reflection, or cases where you as the annotator aren't sure.
 
-## Editing/deleting/copying annotation datasets
+## Editing/deleting/duplicating annotation datasets
 
+Clicking _Inspect Dataset_ from the BehaveAI launcher will open a tool that shows you the labelled/annotated frames in your current dataset. You can use this to check that all your annotations are correct, and delete or adjust them at and stage. The functionality is much the same as the annotation tool above, flipping between motion and static frames. It shows images from the training and validation datasets. Sometimes during annotation you might find that your threshold for discriminating between two classes of something shifts slightly (we learn more as we encounter more borderline cases). This tool lets you go back and undo any errors made early on in the annotation process.
+
+Annotations are saved to you project's working directory (e.g. BehaveAI/projects/moths/annot_motion and annot_static, annot_motion_crop, and annot_static_crop). You'll notice that the database is split into images, labels, and masks (the grey boxes). Files are named based on video filename and frame number. You can delete/modify/copy these databases or files inside them, but be aware that if you delete an image you should also delete the corresponding label and grey box files.
+
+You can copy entire projects to make backups. e.g. go to BehaveAI/projects/moths/, duplicate this entire directory with a new name in the projects directory and work on it independently from the original.
