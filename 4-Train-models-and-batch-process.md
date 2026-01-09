@@ -4,7 +4,7 @@ Follow the auto-annotation workflow to build a larger annotation set, and go thr
 
 ## Assessing model quality
 
-Models are created in your project's working directory, each with its own subdirectory starting with 'model_'. e.g this 'flies' example is found in BehaveAI/projects/flies/. Each model provides a range of figures and data on its performance. e.g. here's the confusion matrix for the flies exmaple (found in BehaveAI/projects/flies/model_primary_motion/train/confusion_matrix_normalized.png):
+Models are created in your project's working directory, each with its own subdirectory starting with 'model_'. Each model provides a range of figures and data on its performance. e.g. here's the confusion matrix for the flies example (found in BehaveAI/projects/flies/model_primary_motion/train/confusion_matrix_normalized.png):
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/8b04dedb-51d0-4f60-8947-7d50c80e6faa" />
 
