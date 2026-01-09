@@ -12,6 +12,8 @@ _Normalised confusion matrix for the fly example's primary motion classifier. No
 
 You'll also find a 'results.csv' file for each model that shows various metrics for each epoch of training. The final numbers for 'precision' and 'recall' are useful for reporting overall model performance (0.895 and 0.893 in this example).
 
+See the [YOLO documentation](https://github.com/ultralytics/ultralytics) for further detail.
+
 There's no absolute recommended cut-off value for model performance. Any model will make errors, and users must judge whether the level or error is acceptable/usable, and (perhaps more importantly with large datasets) consider how this error might systematically bias the findings. Note that you can manually alter the confidence thresholds to adjust the error (either accepting lower confidence to make it less likely to miss things, but more likely to have false positives), or raise the confidence so that only high-confidence targets are accepted and there's a higher risk of false negatives (missing targets that are there). As with any model, don't expect it to perform well under conditions that are different from those of the training dataset.
 
 ## Batch processing
