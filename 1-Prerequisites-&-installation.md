@@ -1,12 +1,12 @@
-### Hardware & OS:
+## Hardware & OS:
 
-A CUDA-enabled GPU speeds up the training significantly, but the framework works fine without.
+BehaveAI works with Windows, Linux (Ubuntu, Raspberry Pi OS etc...) and MacOS. It also works with low-end hardware. A 'CUDA-enabled' graphics processing unit (GPU) speeds up the training significantly (particularly if you need to create a large annotation library), but the framework works fine without.
 
-BehaveAI works with Windows, Linux (Ubuntu, Raspberry Pi OS etc...) and MacOS.
-
-### Download the scripts:
+## Download the scripts:
 
 [Download](https://github.com/troscianko/BehaveAI/archive/refs/heads/main.zip) the BehaveAI files, unzip, and place them somewhere on your system (e.g. home/BehaveAI).
+
+## Install
 
 ### Windows auto install & launch:
 Double-click _Windows_Launcher.bat_ and the first time it runs it will set up your python virtual environment and install required libraries. It will attempt to install GPU drivers if they're available, but these vary between system - follow the prompts. Once installed you can just double-click this file again to launch BehaveAI.
@@ -21,6 +21,6 @@ You need a python3 environment with a few extra libraries. Note that you will ge
 pip install opencv-python numpy ultralytics scipy PyYAML
 ```
  
-Run the BehaveAI.py script (either from the command line, [Anaconda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html), or an IDE such as [Geany](https://github.com/geany/geany), [Jupyter](https://github.com/jupyter/notebook), [Spyder](https://github.com/spyder-ide/spyder), or [Visual Studio Code](https://github.com/microsoft/vscode)). This will bring up the launcher GUI:
+Run the BehaveAI.py script (either from the command line, or an IDE such as [Anaconda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html), [Geany](https://github.com/geany/geany) (recommended for a nice lightweight install), [Jupyter](https://github.com/jupyter/notebook), [Spyder](https://github.com/spyder-ide/spyder), or [Visual Studio Code](https://github.com/microsoft/vscode)). This will bring up the launcher GUI:
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b78b1e28-6a60-4b90-a439-5c8de3872723" />
