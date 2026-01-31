@@ -50,6 +50,8 @@ In certain cases, the motion stream may not be the best option for classifying a
 
 <img src="https://github.com/user-attachments/assets/60743d69-9e88-4ceb-923c-0b7796f0ce00" width="900"/>
 
+_Examples of the different motion strategies (exponential vs sequential), and the functions of lum_weight and frame_skip across species_
+
 ## Model type
 
 You can chose between [YOLO versions](https://github.com/ultralytics/ultralytics/tree/main?tab=readme-ov-file#-documentation) (e.g. YOLOv8 or YOLO11), and [model sizes](https://github.com/ultralytics/ultralytics?tab=readme-ov-file#-models) (e.g. n=nano or s=small). Also specify the number of epochs used for model training.
