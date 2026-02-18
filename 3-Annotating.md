@@ -1,7 +1,6 @@
 BehaveAI requires an annotated dataset of examples of each class in order to train the neural net(s). The more examples you add from a variety of different viewing contexts, the more robust the final model is likely to be. Ideally you should place the videos you intend to use for creating annotations from in the _clips_ sub-directory of your project (e.g. BehaveAI/projects/moths/clips), or adjust the clips path in the settings. Ensuring the videos are in the clips directory will mean that you will be able to change the motion strategy and automatically re-build the annotation dataset. 
 
-
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/fe5d2d01-6092-44a7-a0e4-0da7cae85dff" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/e917f3f0-277a-4b3d-b881-485d7e2864ec" />
 
 _Screenshot of the annotation GUI. The main window is showing the current motion frame (and can switch to static). The right-hand bar shows a zoom view of the current cursor position in static (top right) and motion streams (middle right), and also shows a looping animation of the video covering the same time-frame as the user-selected motion settings (bottom right). The bar at the bottom of the screen highlights the available primary (upper case) and secondary (lower case) classes, together with their associated keys. The trackbar at the bottom of the screen allows seeking through the video_
 
@@ -67,4 +66,4 @@ You can copy entire projects to make backups. e.g. go to BehaveAI/projects/moths
 
 ## Altering settings post-annotation
 
-Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and now when you click _Train & batch classify_ it will detect the settings change, rebuild the annotation dataset (using the videos in the clips directory, so they need to have the same filenames etc...) and then re-train the models. It would be sensible to back-up/duplicate the project before doing this to be on the safe side.
+Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and now when you click _Train & batch classify_ it will detect the settings change, rebuild the annotation dataset (using the videos in the clips directory, so they need to have the same filenames etc...) and then re-train the models. It would be sensible to back-up/duplicate the project before doing this to be on the safe side. Note that currently (v1.3) secondary motion annotations are not automatically rebuilt (we'll add this soon).
