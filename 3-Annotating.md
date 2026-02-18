@@ -1,6 +1,7 @@
 BehaveAI requires an annotated dataset of examples of each class in order to train the neural net(s). The more examples you add from a variety of different viewing contexts, the more robust the final model is likely to be. Ideally you should place the videos you intend to use for creating annotations from in the _clips_ sub-directory of your project (e.g. BehaveAI/projects/moths/clips), or adjust the clips path in the settings. Ensuring the videos are in the clips directory will mean that you will be able to change the motion strategy and automatically re-build the annotation dataset. 
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/e917f3f0-277a-4b3d-b881-485d7e2864ec" />
+
+![Screenshot from 2026-02-18 13-40-24](https://github.com/user-attachments/assets/d3305a85-e5fe-4683-8eb2-7d33cc214ea0)
 
 _Screenshot of the annotation GUI. The main window is showing the current motion frame (and can switch to static). The right-hand bar shows a zoom view of the current cursor position in static (top right) and motion streams (middle right), and also shows a looping animation of the video covering the same time-frame as the user-selected motion settings (bottom right). The bar at the bottom of the screen highlights the available primary (upper case) and secondary (lower case) classes, together with their associated keys. The trackbar at the bottom of the screen allows seeking through the video_
 
