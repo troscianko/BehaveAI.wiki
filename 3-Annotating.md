@@ -30,6 +30,7 @@ _Screenshot of the annotation GUI. The main window is showing the current motion
 - Ensure the boxes you draw are as close to the edges of the object as possible. Consider how much of the red 'tail' to include in motion-based annotations, and the point where one behaviour transitions to another. Consistency is the key.
 - Once everything in the frame is labelled press _enter_ to save that frame to the annotation dataset (which is saved in the project directory).
 - Move on to the next frame you wish to annotate - avoid sampling from very similar frames, try to spread out annotations across varied videos and viewing conditions. Load new videos by exiting and clicking _Annotate_ again.
+- Annotated frames show up above the seek bar as a red tick, and you can hop between them by using CTLR + left/right arrow keys. You can alter existing annotations by editing and re-saving them, or using the dataset inspection tool.
 - Avoiding annotating the same thing over and over again (to avoid over-fitting, focus on variation). e.g. use grey boxes to hide things in successive annotation frames that aren't changing in appearance.
 - Once you have ~20-100 examples of each class annotated consider building an initial model. To do this click the _Train & batch classify_ button. This will train models and enable semi-supervised auto-annotation.
 
