@@ -15,7 +15,6 @@ _Screenshot of the annotation GUI. The main window is showing the current motion
 | Space | Switch between static and motion view |
 | Enter | **Save current frame's annotations** - _moving frame before pressing enter will clear any annotations_ |
 | G | Draw a grey box to hide elements from training (e.g. when you're not sure and don't want to confuse the classifier either way) |
-| U | Undo last annotation (in annotation or grey box mode). Note that right-click also deletes annotations. You can also search the annotation directories (based on video name and frame number) to manually delete images and labels later if you make mistakes |
 | Right/left arrow | Next/previous frame |
 | SHIFT + right/left | Jump forward/backwards 10 frames |
 | CTRL + right/left | Jump to next/previously annotated frame |
