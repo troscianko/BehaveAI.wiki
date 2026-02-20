@@ -18,6 +18,7 @@ _Screenshot of the annotation GUI. The main window is showing the current motion
 | Right/left arrow | Next/previous frame |
 | SHIFT + right/left | Jump forward/backwards 10 frames |
 | CTRL + right/left | Jump to next/previously annotated frame |
+| Delete | Deletes the current frame from the annotation dataset (note you need to press 'enter' to accept deletion, see the log window) |
 
 ## Initial annotation
 
@@ -60,12 +61,12 @@ Grey boxes should not be used for those transition points between two classes (e
 
 ## Editing/deleting/duplicating annotation datasets
 
-Clicking _Inspect Dataset_ from the BehaveAI launcher will open a tool that shows you the labelled/annotated frames in your current dataset. You can use this to check that all your annotations are correct, and delete or adjust them at and stage. The functionality is much the same as the annotation tool above, flipping between motion and static frames. It shows images from the training and validation datasets. Sometimes during annotation you might find that your threshold for discriminating between two classes of something shifts slightly (we learn more as we encounter more borderline cases). This tool lets you go back and undo any errors made early on in the annotation process.
+Clicking _Inspect Dataset_ from the BehaveAI launcher will open a tool that shows you the labelled/annotated frames in your current dataset. You can use this to check that all your annotations are correct, and delete or adjust them. The functionality is much the same as the annotation tool above, flipping between motion and static frames. It shows images from the training and validation datasets. Sometimes during annotation you might find that your threshold for discriminating between two classes of something shifts slightly (we learn more as we encounter more borderline cases). This tool lets you go back and undo any errors made early on in the annotation process.
 
 Annotations are saved to you project's working directory (e.g. BehaveAI/projects/moths/annot_motion and annot_static, annot_motion_crop, and annot_static_crop). You'll notice that the database is split into images, labels, and masks (the grey boxes). Files are named based on video filename and frame number. You can delete/modify/copy these databases or files inside them, but be aware that if you delete an image you should also delete the corresponding label and grey box files.
 
-You can copy entire projects to make backups. e.g. go to BehaveAI/projects/moths/, duplicate this entire directory with a new name in the projects directory and work on it independently from the original.
+You can copy entire projects to make backups. e.g. go to BehaveAI/projects/moths/, duplicate this entire directory with a new name in the projects directory and work on it independently from the original. However, note that copying the entire project will also copy the settings file with its video directories (clips, input and output). So you might want to change these manually in settings.
 
 ## Altering settings post-annotation
 
-Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and now when you click _Train & batch classify_ it will detect the settings change, rebuild the annotation dataset (using the videos in the clips directory, so they need to have the same filenames etc...) and then re-train the models. It would be sensible to back-up/duplicate the project before doing this to be on the safe side. Note that currently (v1.3) secondary motion annotations are not automatically rebuilt (we'll add this soon).
+Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and when confirming the new settings it will ask whether to re-build the annotation dataset if required. This is done using the videos in the clips directory, so they need to be present, and have their original filenames for the frame lookup code to work. This step will also backup any existing trained models and will build new models when you next click 'Train & batch classify'. Note that currently (v1.3) secondary motion annotations are not automatically rebuilt (we'll add this soon).
