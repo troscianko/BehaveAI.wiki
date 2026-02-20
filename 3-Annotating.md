@@ -69,4 +69,8 @@ You can copy entire projects to make backups. e.g. go to BehaveAI/projects/moths
 
 ## Altering settings post-annotation
 
-Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and when confirming the new settings it will ask whether to re-build the annotation dataset if required. This is done using the videos in the clips directory, so they need to be present, and have their original filenames for the frame lookup code to work. This step will also backup any existing trained models and will build new models when you next click _Train & batch classify_. Note that currently (v1.3) secondary motion annotations are not automatically rebuilt (we'll add this soon).
+Assuming the training videos are in the 'clips' directory, you can alter the settings after building your annotation dataset. For example, you might decide to try out a different colour-from-motion strategy to see which works best. This is straightforward, just alter the settings and when confirming the new settings it will ask whether to re-build the annotation dataset if required. This is done using the videos in the clips directory, so they need to be present, and have their original filenames for the frame lookup code to work. This step will also backup any existing trained models and will build new models when you next click _Train & batch classify_.
+
+### Exceptions to altered settings
+- Model structures (the number and names of classes) cannot be altered once youve started annotating, other than changing hotkey bindings and colours.
+- Secondary motion annotations are not automatically rebuilt as of version 1.3 (we'll add this soon).
