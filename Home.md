@@ -17,6 +17,7 @@ The framework also supports hierarchical models (e.g. detect something from it's
 - Identifies small (2 px!), fast moving, and motion-blurred targets
 - Can track any type(s) of animal/object
 - Tracks multiple individuals, classifying the behaviour of each independently
+- Supports oriented bounding boxes and can track the orientation of objects/animals
 - Semi-supervised annotation allows you to learn where the models are weak and focus on improving performance
 - Tools for inspecting and editing the annotation library
 - Live (edge) support - record videos, train, then run live video processing using the user interface
