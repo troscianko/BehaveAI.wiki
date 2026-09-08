@@ -52,6 +52,14 @@ _Examples of common errors revealed through auto-annotation_
 
 If you'd prefer to train the model from scratch rather than retrain your existing model (perhaps also switching between different YOLO version or model sizes), move or rename the relevant model directories that are created in the project directory (e.g. BehaveAI/projects/moths/model_primary_motion, or any other directories starting with 'model'), adjust the settings if you want to try a different model type or different number of epochs, and re-run the training. 
 
+## Oriented bounding box annotation
+
+YOLO oriented bounding boxes (OBBs) allow the classifier to draw oriented boxes, which means they can be packed together more tightly in crowded scenes, and also means there's less background selected (making for more efficient and effective model training). Natively, YOLO doesn't actually measure the angle of the contents of these boxes, so has no way of knowing which end is the head end vs tail end (which is often valuable for animal tracking). So we've introduced a system that can use OBBs, but also uses fast secondary classifiers to work out which orientation the head is pointing. We've built a dedicated annotation system to deal with this, as we now need to specify the head end vs tail end.
+
+<img width="900" alt="oriented bounding box drawing system" src="https://github.com/user-attachments/assets/d2c89aca-2e69-4055-8008-e9300ed4756e" />
+
+The annotation requires three clicks, so is a little slower than normal boxes. The first click must always be the head-end, the second the tail end (defining the main axis of the animal/object's angle). Before the final third click the cursor adjusts the width of the box, and holding SHIFT on the keyboard allows you to shift the box left and right on this axis. The aim is to set up the axis accurately and ensure the entire animal is within the bounding box as closely as possible. In this mode, the final CSV output file includes each object's angle (in degrees) and OBB coordinates.
+
 
 ## Grey boxes
 
