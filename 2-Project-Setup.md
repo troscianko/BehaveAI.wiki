@@ -54,9 +54,16 @@ _Examples of the different motion strategies (exponential vs sequential), and th
 
 ## Model type
 
-You can chose between [YOLO versions](https://github.com/ultralytics/ultralytics/tree/main?tab=readme-ov-file#-documentation) (e.g. YOLOv8 or YOLO11), and [model sizes](https://github.com/ultralytics/ultralytics?tab=readme-ov-file#-models) (e.g. n=nano or s=small). Also specify the number of epochs used for model training.
+You can chose between [YOLO versions](https://github.com/ultralytics/ultralytics/tree/main?tab=readme-ov-file#-documentation) (e.g. YOLO26, YOLOv8 or YOLO11), and [model sizes](https://github.com/ultralytics/ultralytics?tab=readme-ov-file#-models) (e.g. n=nano or s=small). Also specify the number of epochs used for model training.
 
-Enabling NCNN causes the YOLO model to be automatically converted to an NCNN model, which allows for faster processing on CPU architecture. You can enable after building your model and compare 
+Enabling NCNN causes the YOLO model to be automatically converted to an NCNN model, which allows for faster processing on CPU architecture. You can enable after building your model and compare
+
+## Oriented bounding boxes & orientation tracking
+
+YOLO can use oriented bounding boxes, but natively these don't actually tell you the object's orientation. In settings select 'Oriented boxes with angles' to switch to oriented bounding boxes where for each detection the output also tells you the angle of the individual. Under the hood, after an object is detected, it uses a special class of secondary model to work out which cardinal direction is the head-end. So we have developed a whole new annotation system that tracks the head-to-tail axis. As above, you can choose the desired YOLO model type and size.
+
+<img width="600" alt="Oriented bounding box with angle selection" src="https://github.com/user-attachments/assets/30e188c5-8248-4498-a835-d10bc0f76a23" />
+
 
 ## Tracking
 
@@ -105,6 +112,8 @@ These can be altered by clicking _Settings_ or by adjusting each project's _Beah
 | process_noise_pos | Numeric > 0 | Kalman filter - specifies how erratically objects are likely to be moving (increase if objects move more erratically), default 0.01, but experiment with your own videos, values of 1 work with other videos |
 | process_noise_vel | Numeric > 0 | Kalman filter - increase if objects change speed/direction frequently, default 0.1 |
 | measurement_noise | Numeric > 0 | Kalman filter - specifies the amount of noise in detections (as opposed to true object movement), increase if detections are noisy/jumpy, default 0.1 but likely requires experiment |
+| box_shape | _boxes_ or _oriented_ | Normal boxes or oriented bounding boxes |
+|disambiguate_head_tail | _true_ or _false_ | If true, dedicated secondary classifiers are used to calculate oriented boxes' angle (head-end) |
 
 
 
