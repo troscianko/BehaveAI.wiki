@@ -10,7 +10,7 @@ _Screenshot of the annotation GUI. The main window is showing the current motion
 | Key/button | Function |
 |----|----|
 | Mouse left-click | Draw annotation using the currently selected class |
-| Mouse right-click | Delete selected annotation or grey box |
+| Mouse right-click OR press ALT/OPTION key plus left-click (MacOS friendly) | Delete selected annotation or grey box |
 | User-selected keys (specified in settings file) |  Select the current primary or secondary class |
 | Space | Switch between static and motion view |
 | Enter | **Save current frame's annotations** - _moving frame before pressing enter will clear any annotations_ |
